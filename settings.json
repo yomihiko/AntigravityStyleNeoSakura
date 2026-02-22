@@ -1,0 +1,22 @@
+{
+    "vscode_custom_css.imports": [
+        "file:///C:/Users/mi4sh/Downloads/neo-sakura.css"
+    ],
+    "workbench.colorCustomizations": {
+        // CSSのデザインを有効にするためVSCodeの設定で一部の要素は透明化する
+        "editor.background": "#00000000",
+        "sideBar.background": "#00000000",
+        "focusBorder": "#00000000",
+        "tab.hoverBackground": "#00000000",
+        "menu.background": "#00000000",
+        "menu.selectionBackground": "#00000000",
+        "dropdown.listBackground": "#00000000",
+        "notifications.background": "#00000000",
+        "notificationToast.border": "#00000000",
+        "list.hoverBackground": "#00000000",
+        // CSSが効かない要素はここで色指定
+        "checkbox.background": "#2E1124F2",
+        "checkbox.border": "#FF6B9E80"
+    },
+    "editor.fontFamily": "'りいポップ角', 'Yu Mincho', 'Hiragino Mincho ProN', serif",
+}

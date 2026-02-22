@@ -1,0 +1,501 @@
+/* ==========================================================================
+   VSCode Custom CSS : NEO-SAKURA (和 × 近未来) Theme
+   ========================================================================== */
+
+:root {
+    --neo-bg-bottom: #12040d;
+    --neo-bg-top: #2e1124;
+    --neo-sakura: #ff6b9e;
+    --neo-gold: #f2c94c;
+    --neo-crimson: #ff3860;
+    --neo-focus-border: rgba(255, 107, 158, 0.2);
+    --vscode-editor-background: #ff3860 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. 全体の背景グラデーション設定
+   -------------------------------------------------------------------------- */
+/* VSCodeの最背面をグラデーション＋桜色のぼんやりした光源に */
+.monaco-workbench {
+    background-image:
+        radial-gradient(circle at 10% 80%, rgba(255, 107, 158, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(242, 201, 76, 0.05) 0%, transparent 40%),
+        linear-gradient(to top, var(--neo-bg-bottom) 0%, var(--neo-bg-top) 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* エディタ部分やサイドバーのデフォルト背景を透過し、上のグラデーションを透かす */
+.monaco-workbench .part.editor>.content .monaco-editor-background,
+.monaco-workbench .part.editor>.content .margin,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.sidebar .composite.viewlet,
+.monaco-workbench .part.activitybar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.statusbar .monaco-list-rows {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+.monaco-editor .inputarea.ime-input,
+.mtk2 {
+    background-color: rgba(0, 0, 0, 0) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. サイドバーとパネル（すりガラス＆和風フォント）
+   -------------------------------------------------------------------------- */
+.monaco-workbench .part.sidebar {
+    background: rgba(30, 8, 20, 0.5) !important;
+    backdrop-filter: blur(12px) !important;
+    /* すりガラス効果 */
+    border-right: 1px solid rgba(255, 107, 158, 0.3) !important;
+}
+
+/* サイドバーのタイトル（エクスプローラー等）を明朝体に */
+.monaco-workbench .part.sidebar .title-label h2 {
+    font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif !important;
+    color: #f2c94c !important;
+    text-shadow: 0 0 8px rgba(255, 107, 158, 0.5) !important;
+    letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   3. タブ（エディタのヘッダー部分）のネオン装飾
+   -------------------------------------------------------------------------- */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab {
+    background: rgba(30, 8, 20, 0.4) !important;
+    border-right: 1px solid var(--neo-focus-border) !important;
+}
+
+/* --- タブのマウスオーバー（ホバー）時の背景色 --- */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab:hover {
+    /* ほんのり内側を光らせる */
+    box-shadow: inset 0 0 15px rgba(255, 107, 158, 0.1) !important;
+    color: #fff !important;
+}
+
+
+/* アクティブなタブの発光エフェクト */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.active {
+    background: rgba(255, 107, 158, 0.1) !important;
+    border-top: 2px solid var(--neo-sakura) !important;
+    box-shadow: inset 0 15px 15px -15px rgba(255, 107, 158, 0.6) !important;
+    --tab-border-top-color: rgba(255, 255 255, 0) !important;
+}
+
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.active .monaco-icon-label {
+    color: #fff !important;
+    text-shadow: 0 0 5px var(--neo-sakura) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. コマンドパレット (Ctrl+Shift+P) のSF風サイバーポップアップ
+   -------------------------------------------------------------------------- */
+.quick-input-widget {
+    background: rgba(30, 8, 20, 0.85) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(255, 107, 158, 0.6) !important;
+    border-radius: 8px !important;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.8),
+        0 0 20px var(--neo-focus-border),
+        inset 0 0 10px var(--neo-focus-border) !important;
+}
+
+/* コマンドパレットの入力欄 */
+.quick-input-widget .monaco-inputbox {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid var(--neo-sakura) !important;
+    box-shadow: 0 0 10px rgba(255, 107, 158, 0.3) !important;
+    font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. スクロールバーとカーソルの発光＆アニメーション
+   -------------------------------------------------------------------------- */
+/* スクロールバーをネオンピンクに */
+.monaco-scrollable-element>.scrollbar>.slider {
+    background: rgba(255, 107, 158, 0.4) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 5px var(--neo-sakura) !important;
+}
+
+.monaco-scrollable-element>.scrollbar>.slider:hover,
+.monaco-scrollable-element>.scrollbar>.slider.active {
+    background: var(--neo-sakura) !important;
+    box-shadow: 0 0 10px var(--neo-sakura) !important;
+}
+
+/* アクティブな行（現在キャレットがある行）の背景をゆっくり明滅させる（呼吸エフェクト） */
+@keyframes neon-breathe {
+    0% {
+        background-color: rgba(255, 107, 158, 0.05);
+    }
+
+    50% {
+        background-color: rgba(255, 107, 158, 0.15);
+        border-top: 1px solid rgba(255, 107, 158, 0.3);
+        border-bottom: 1px solid rgba(255, 107, 158, 0.3);
+    }
+
+    100% {
+        background-color: rgba(255, 107, 158, 0.05);
+    }
+}
+
+.monaco-editor .current-line {
+    animation: neon-breathe 4s infinite alternate ease-in-out !important;
+    border: none !important;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(255, 107, 158, 0.25) !important;
+    outline: 1px solid var(--neo-focus-border) !important;
+}
+
+/* .view-line {
+    border: 1px solid red !important;
+} */
+
+/* --------------------------------------------------------------------------
+   6. 追加差分：ウィンドウ制御、タブ余白、パンくずリストの透明化と装飾
+   -------------------------------------------------------------------------- */
+
+/* --- パンくずリスト（エディタ上部のファイルパス） --- */
+.monaco-breadcrumbs {
+    /* 背景を透明にしてグラデーションを透かす（読みやすさのためごく薄い黒だけ乗せる） */
+    background-color: rgba(0, 0, 0, 0.1) !important;
+    color: var(--neo-sakura) !important;
+    text-shadow: 0 0 5px rgba(255, 107, 158, 0.4);
+    font-family: 'Fira Code', 'Yu Mincho', serif !important;
+    /* ここも和風フォントに */
+}
+
+/* パンくずリストの各アイテム（フォルダ名など） */
+.monaco-breadcrumbs .monaco-breadcrumb-item {
+    color: var(--neo-sakura) !important;
+}
+
+.monaco-breadcrumbs .monaco-breadcrumb-item:hover {
+    color: #fff !important;
+    text-shadow: 0 0 8px var(--neo-sakura);
+}
+
+/* --- タブエリアの背景（タブがない空白部分やアクションボタン周り） --- */
+/* タブバー全体の背景を透明化 */
+.monaco-workbench .part.editor>.content .editor-group-container>.title {
+    background-color: transparent !important;
+}
+
+/* タブ右側のアクションボタン（分割やメニュー）の背景も透明化 */
+.monaco-workbench .part.editor>.content .editor-group-container>.title .editor-actions {
+    background-color: transparent !important;
+}
+
+/* 2. ファイル一覧リスト（ここが黒くなっている原因の要素）を透明化 */
+.monaco-workbench .part.sidebar .monaco-list {
+    background-color: transparent !important;
+}
+
+/* 3. サイドバーのセクションヘッダー（「エクスプローラー」「開いているエディター」などの帯） */
+.monaco-workbench .part.sidebar .pane-header {
+    background-color: transparent !important;
+    border-top: 1px solid rgba(255, 107, 158, 0.1) !important;
+    color: #f2c94c !important;
+}
+
+.monaco-workbench .part.sidebar .pane-body {
+    background-color: transparent !important;
+    border-top: 1px solid rgba(255, 107, 158, 0.1) !important;
+}
+
+/* 4. ファイルリストのホバー時（マウスを乗せた行）の色も桜色に調整 */
+.monaco-workbench .part.sidebar .monaco-list .monaco-list-row:hover {
+    background-color: rgba(255, 107, 158, 0.1) !important;
+    box-shadow: inset 2px 0 0 0 var(--neo-sakura) !important;
+    /* 左端に桜色のマーカーを表示 */
+}
+
+/* --------------------------------------------------------------------------
+   8. 追加差分：ボタンと入力フォーム（検索ボックス等）のネオン装飾
+   -------------------------------------------------------------------------- */
+
+/* --- 入力フォーム（検索ボックス、設定値入力欄など） --- */
+/* 基本スタイル：暗い半透明背景と薄い桜色の枠 */
+.monaco-inputbox {
+    background-color: rgba(46, 17, 36, 0.95) !important;
+    border: 1px solid rgba(255, 107, 158, 0.4) !important;
+    color: #ffe8f0 !important;
+    /* 桜色がかった白文字 */
+    border-radius: 4px !important;
+    /* 角を少し丸く */
+    /* 入力テキストを明朝体に */
+    font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif !important;
+    transition: all 0.3s ease !important;
+}
+
+/* フォーカス時（入力中）：強く発光させる */
+.monaco-inputbox.synthetic-focus {
+    border-color: var(--neo-sakura) !important;
+    box-shadow:
+        0 0 12px var(--neo-sakura),
+        inset 0 0 8px rgba(255, 107, 158, 0.3) !important;
+    background-color: rgba(30, 8, 20, 0.8) !important;
+    /* 背景を少し濃く */
+}
+
+/* プレースホルダー（入力前の薄い文字）の色調整 */
+.monaco-inputbox input::placeholder,
+.monaco-inputbox textarea::placeholder {
+    color: rgba(189, 165, 177, 0.6) !important;
+    /* 落ち着いたミュートカラー */
+}
+
+/* エディタ内検索ウィジェット（Ctrl+Fで出るやつ）の全体装飾 */
+.editor-widget.find-widget {
+    background-color: rgba(30, 8, 20, 0.9) !important;
+    /* 深い小豆色 */
+    border: 1px solid var(--neo-sakura) !important;
+    /* 浮き上がって光るような影 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 107, 158, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    /* すりガラス */
+    border-radius: 6px !important;
+}
+
+/* --- ボタン（設定画面の「OK」ボタンなど） --- */
+/* 基本スタイル：桜色の枠線ボタン */
+.monaco-button {
+    background-color: rgba(255, 107, 158, 0.1) !important;
+    /* 薄い背景 */
+    border: 1px solid var(--neo-sakura) !important;
+    color: var(--neo-sakura) !important;
+    border-radius: 4px !important;
+    font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif !important;
+    /* 和風フォント */
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    box-shadow: inset 0 0 10px var(--neo-focus-border) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* 置換の切り替えボタン */
+/* 閉じてるとき */
+.codicon-search-hide-replace:before {
+    content: '>' !important;
+}
+
+/* 開いてるとき */
+.codicon-search-show-replace:before {
+    content: '∨' !important;
+}
+
+/* ホバー時：桜色に塗りつぶして強く発光 */
+.monaco-button:hover {
+    background-color: rgba(255, 107, 158, 0.4) !important;
+    /* 文字は白に */
+    box-shadow: 0 0 15px var(--neo-sakura), inset 0 0 5px rgba(255, 107, 158, 0.5) !important;
+    transform: translateY(-1px);
+    /* 少し浮き上がる */
+    cursor: pointer !important;
+}
+
+/* アンインストールボタン */
+.action-item.action-dropdown-item:has(.uninstall) {
+    overflow: visible !important;
+}
+
+.action-item.action-dropdown-item a.uninstall,
+.action-item.action-dropdown-item:has(.uninstall) .action-dropdown-item-separator {
+    background-color: rgba(255, 56, 96, 0.1) !important;
+    box-shadow: inset 0 0 10px var(--neo-focus-border) !important;
+    transition: all 0.3s ease !important;
+}
+
+.action-item.action-dropdown-item>a.uninstall {
+    border-width: 1px 0 1px 1px !important;
+    border-style: solid !important;
+    border-color: var(--neo-crimson) !important;
+    border-radius: 4px 0 0 4px !important;
+}
+
+.action-item.action-dropdown-item:has(.uninstall) .action-dropdown-item-separator {
+    border-width: 1px 0 1px 0px !important;
+    border-style: solid !important;
+    border-color: var(--neo-crimson) !important;
+}
+
+.action-item.action-dropdown-item .monaco-dropdown a.uninstall {
+    border-width: 1px 1px 1px 0 !important;
+    border-style: solid !important;
+    border-color: var(--neo-crimson) !important;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+.action-item.action-dropdown-item .uninstall {
+    background-color: transparent !important;
+}
+
+.action-item.action-dropdown-item .uninstall:hover {
+    color: #fff !important;
+    background-color: rgba(255, 56, 96, 0.3) !important;
+    border-color: #ff6381 !important;
+    box-shadow: 0 0 20px rgba(255, 56, 96, 0.6), inset 0 0 10px rgba(255, 56, 96, 0.5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   メニュー背景と選択色
+   -------------------------------------------------------------------------- */
+
+/* --- 1. トップメニュー（および右クリックメニュー）の背景色 --- */
+.monaco-menu {
+    /* 濃い紫（小豆色）のすりガラス背景に */
+    background-color: rgba(46, 17, 36, 0.5) !important;
+    /* 枠線を桜色のネオン発光に */
+    border: 1px solid rgba(255, 107, 158, 0.4) !important;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(255, 107, 158, 0.25) !important;
+    border-radius: 6px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* メニュー内の項目にマウスを乗せた時の色 */
+.monaco-menu .monaco-action-bar.vertical .action-item:not(.disabled):hover {
+    background-color: rgba(255, 107, 158, 0.3) !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+}
+
+/* --- 2. 要素選択時の背景色 --- */
+
+/* リスト（サイドバーやクイックピック）で選択中の行 */
+.monaco-list.focused .monaco-list-row.selected {
+    /* 濃いピンク紫に変更 */
+    background-color: rgba(255, 107, 158, 0.3) !important;
+    /* 左端に桜色のアクセントバーを表示 */
+    box-shadow: inset 3px 0 0 0 var(--neo-sakura) !important;
+    color: #fff !important;
+}
+
+/** 選択中の要素の枠線の色 **/
+.monaco-list-row.focused {
+    outline: 1px solid var(--neo-focus-border) !important;
+}
+
+/* フォーカスが外れている時の選択行（薄いピンクに） */
+.monaco-list .monaco-list-row.selected {
+    background-color: rgba(255, 107, 158, 0.15) !important;
+}
+
+/* テキスト選択範囲（ドラッグした部分）の色 */
+.monaco-editor .view-overlays .selected-text {
+    background-color: rgba(255, 107, 158, 0.4) !important;
+    border: 1px solid var(--neo-focus-border) !important;
+}
+
+/* その他の一般的なテキスト選択（入力フォーム内など） */
+::selection {
+    background-color: rgba(255, 107, 158, 0.4) !important;
+    color: #fff !important;
+    border: 1px solid var(--neo-focus-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   アラート
+   -------------------------------------------------------------------------- */
+
+.notification-toast-container .notification-toast {
+    box-shadow: none !important;
+}
+
+.notification-toast-container .notification-toast .notifications-list-container {
+    /* 濃い紫（小豆色）のすりガラス背景に */
+    background-color: rgba(46, 17, 36, 0.5) !important;
+    /* 枠線を桜色のネオン発光に */
+    border: 1px solid rgba(255, 107, 158, 0.4) !important;
+    border-radius: 6px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.monaco-workbench .notifications-list-container .notification-list-item>.notification-list-item-details-row,
+.monaco-workbench .notifications-list-container .notification-list-item .notification-list-item-buttons-container {
+    overflow: visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   設定画面のセレクトボックスとチェックボックス
+   -------------------------------------------------------------------------- */
+
+/* --- 1. セレクトボックス（プルダウン） --- */
+.monaco-select-box {
+    /* 背景：半透明の暗い紫 */
+    background-color: rgba(46, 17, 36, 0.95) !important;
+    /* 枠線：桜色 */
+    border: 1px solid rgba(255, 107, 158, 0.5) !important;
+    border-radius: 4px !important;
+    color: #fff !important;
+}
+
+/* ホバー時の発光 */
+.monaco-select-box:hover {
+    border-color: var(--neo-sakura) !important;
+    box-shadow: 0 0 10px rgba(255, 107, 158, 0.3) !important;
+}
+
+/* プルダウンの矢印アイコン */
+.monaco-select-box .select-box-arrow {
+    color: var(--neo-sakura) !important;
+}
+
+/* プルダウンを開いた時のリスト（選択肢一覧） */
+.monaco-select-box-dropdown-container {
+    background-color: rgba(46, 17, 36, 0.5) !important;
+    /* 濃い小豆色 */
+    border: 1px solid var(--neo-sakura) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* リスト内の選択肢 */
+.monaco-select-box-dropdown-container .select-box-dropdown-list-container .monaco-list-row {
+    color: #ffe8f0 !important;
+}
+
+/* --- 2. チェックボックス --- */
+/* チェックボックスの外枠（未選択時） */
+.monaco-custom-toggle.setting-value-checkbox {
+    border-radius: 3px !important;
+    box-shadow: inset 0 0 5px rgba(255, 107, 158, 0.1) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* ホバー時：枠が少し明るく光る */
+.monaco-custom-toggle.setting-value-checkbox:hover {
+    border-color: var(--neo-sakura) !important;
+    box-shadow: 0 0 8px rgba(255, 107, 158, 0.4) !important;
+}
+
+/* チェックされた状態（Checked） */
+.monaco-custom-toggle.setting-value-checkbox.checked {
+    /* 背景：薄い桜色で塗りつぶし */
+    background-color: rgba(255, 107, 158, 0.2) !important;
+    /* 枠線：金色に変更（アクセント） */
+    border-color: var(--neo-gold) !important;
+    box-shadow: 0 0 10px rgba(242, 201, 76, 0.3) !important;
+}
+
+/* チェックマーク（レ点）の色 */
+.monaco-custom-toggle.setting-value-checkbox.checked .codicon-check {
+    color: var(--neo-gold) !important;
+    /* 金色のチェックマーク */
+    text-shadow: 0 0 5px var(--neo-gold) !important;
+    /* 金色に光らせる */
+}
+
+/* フォーカス時（Tabキーで選択した時）の青枠を消して桜色に */
+.monaco-custom-toggle.setting-value-checkbox:focus {
+    outline: none !important;
+    border-color: var(--neo-sakura) !important;
+    box-shadow: 0 0 0 2px rgba(255, 107, 158, 0.3) !important;
+}
